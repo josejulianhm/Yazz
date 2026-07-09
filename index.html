@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para Yazmin ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #16213e, #0f3460, #000);
+    font-family: Arial, sans-serif;
+}
+
+#estrellas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.estrella {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: parpadear 3s infinite;
+}
+
+@keyframes parpadear {
+    50% { opacity: .2; }
+}
+
+/* --- ESTRELLA DE DESEOS (MODO NOCHE) --- */
+#estrella-deseo {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 100;
+    animation: brillar 1.5s infinite alternate;
+    user-select: none;
+}
+
+#estrella-deseo .tooltip {
+    position: absolute;
+    bottom: -18px;
+    right: 0;
+    font-size: 11px;
+    color: gold;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+@keyframes brillar {
+    0% { transform: scale(1); filter: drop-shadow(0 0 4px gold); }
+    100% { transform: scale(1.2); filter: drop-shadow(0 0 14px gold); }
+}
+
+@keyframes flotarEstrella {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px gold); }
+    50% { transform: translateY(-15px) scale(1.05); filter: drop-shadow(0 0 30px gold); }
+}
+
+/* --- CAJA DE REGALO --- */
+#caja {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    cursor: pointer;
+    transition: 1s;
+    z-index: 10;
+}
+
+.base {
+    position: absolute;
+    bottom: 0;
+    width: 220px;
+    height: 150px;
+    background: #d62839;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.5);
+}
+
+.tapa {
+    position: absolute;
+    width: 220px;
+    height: 70px;
+    background: #ef476f;
+    transform-origin: bottom;
+    transition: 1s;
+    border-radius: 15px 15px 0 0;
+    z-index: 2;
+}
+
+.listonV {
+    position: absolute;
+    left: 95px;
+    width: 30px;
+    height: 220px;
+    background: gold;
+    z-index: 1;
+}
+
+.listonH {
+    position: absolute;
+    top: 60px;
+    width: 220px;
+    height: 30px;
+    background: gold;
+    z-index: 1;
+}
+
+.mono {
+    position: absolute;
+    top: -20px;
+    left: 78px;
+    font-size: 60px;
+    z-index: 3;
+}
+
+#mensaje {
+    position: absolute;
+    top: 260px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(1.08); }
+}
+
+/* --- CORAZONES DORADOS MINI-JUEGO --- */
+.corazon-dorado {
+    position: fixed;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 3000;
+    user-select: none;
+    transition: transform 3.5s linear, opacity 0.3s ease-out;
+    filter: drop-shadow(0 0 10px gold);
+    -webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+
+<body>
+
+<div id="estrellas"></div>
+
+<!-- Estrella del Modo Noche -->
+<div id="estrella-deseo">
+    ✨<span class="tooltip">¡Tócame! ✨</span>
+</div>
+
+<!-- Contenedor de la Caja -->
+<div id="caja">
+    <div class="tapa"></div>
+    <div class="base"></div>
+    <div class="listonV"></div>
+    <div class="listonH"></div>
+    <div class="mono">🎀</div>
+    <div id="mensaje">🎁 Toca la caja para abrir tu sorpresa</div>
+</div>
+
+<!-- Contenedor del Sobre -->
+<div id="sobre" style="display:none; position:absolute; width:340px; height:230px; background:#fff5f8; border-radius:15px; box-shadow:0 15px 40px rgba(0,0,0,.45); justify-content:center; align-items:center; flex-direction:column; cursor:pointer; transition:.8s; z-index: 20;">
+    <h2 id="titulo-sobre" style="color:#d81b60; text-align: center;">💌 Para mi Güera Bonita ❤️</h2>
+    <p id="texto-sobre" style="margin-top:15px; color:#555; text-align: center; font-size: 18px; padding: 0 15px;">Toca el sobre para abrir la carta</p>
+
+    <div id="carta" style="display:none; margin-top:20px; background:white; width:90%; height:320px; padding:20px; border-radius:12px; overflow:auto; box-shadow:0 0 20px rgba(255,105,180,.4);">
+        <img src="foto.jpg" style="width:150px; height:150px; display:block; margin:auto; object-fit:cover; border-radius:50%; border:5px solid hotpink;">
+        <h2 style="text-align:center; color:#d81b60; margin-top:15px;">Mi hermosa Yazmin ❤️</h2>
+        <p id="texto" style="margin-top:15px; line-height:1.7; color:#444; white-space:pre-line; text-align: left;"></p>
+    </div>
+</div>
+
+<!-- Pantalla de Modo Noche Overlay -->
+<div id="pantalla-deseo" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(7, 11, 26, 0.96); z-index:2000; justify-content:center; align-items:center; flex-direction:column; color:gold; text-align:center; padding:30px; transition: 0.5s;">
+    <div style="font-size: 70px; animation: flotarEstrella 3s infinite ease-in-out; margin-bottom: 20px;">⭐</div>
+    <h1 style="font-family: 'Georgia', serif; font-size: 26px; line-height: 1.6; color: #ffd700; text-shadow: 0 0 20px rgba(255,215,0,0.7); max-width: 500px; margin: 0 auto;">
+        Mi Yazmin, eres la estrella que guía mi corazón. Siempre serás mi cielo. ❤️
+    </h1>
+    <p style="color: #aaa; margin-top: 40px; font-size: 13px; letter-spacing: 2px;">🌌 MODO NOCHE ACTIVADO</p>
+    <button id="cerrar-deseo" style="margin-top: 30px; background: transparent; border: 2px solid gold; color: gold; padding: 10px 25px; border-radius: 25px; cursor: pointer; font-size: 15px; font-weight: bold; transition: 0.3s; outline: none;">Volver 💖</button>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// --- ELEMENTOS DEL DOM ---
+const caja = document.getElementById("caja");
+const tapa = document.querySelector(".tapa");
+const sobre = document.getElementById("sobre");
+const carta = document.getElementById("carta");
+const texto = document.getElementById("texto");
+const estrellas = document.getElementById("estrellas");
+const tituloSobre = document.getElementById("titulo-sobre");
+const textoSobre = document.getElementById("texto-sobre");
+const musica = document.getElementById("musica");
+
+const estrellaDeseo = document.getElementById("estrella-deseo");
+const pantallaDeseo = document.getElementById("pantalla-deseo");
+const cerrarDeseo = document.getElementById("cerrar-deseo");
+
+// --- VARIABLES DEL MINIJUEGO ---
+let juegoActivo = false;
+let juegoCompletado = false;
+let corazonesAtrapados = 0;
+let intervaloMinijuego;
+
+// --- GENERAR ESTRELLAS ---
+for (let i = 0; i < 150; i++) {
+    let e = document.createElement("div");
+    e.className = "estrella";
+    e.style.left = Math.random() * 100 + "%";
+    e.style.top = Math.random() * 100 + "%";
+    let s = Math.random() * 3 + 1;
+    e.style.width = s + "px";
+    e.style.height = s + "px";
+    e.style.animationDelay = Math.random() * 4 + "s";
+    estrellas.appendChild(e);
+}
+
+// --- ABRIR CAJA ---
+caja.onclick = function() {
+    tapa.style.transform = "rotateX(140deg)";
+    setTimeout(() => {
+        caja.style.display = "none";
+        sobre.style.display = "flex";
+    }, 1000);
+};
+
+// --- MENSAJE Y MÁQUINA DE ESCRIBIR ---
+const mensaje = `Desde que llegaste a mi vida todo es más bonito.
+
+Gracias por hacerme sonreír incluso en los días difíciles.
+
+Eres mi paz, mi alegría y mi persona favorita.
+
+Te amo con todo mi corazón.
+
+❤️ Siempre tuyo ❤️`;
+
+let i = 0;
+function escribir() {
+    if (i < mensaje.length) {
+        texto.innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 40);
+    }
+}
+
+// --- LÓGICA DEL SOBRE Y MINIJUEGO ---
+sobre.onclick = function() {
+    if (!juegoActivo && !juegoCompletado) {
+        iniciarMinijuego();
+        return;
+    }
+    
+    if (juegoCompletado) {
+        abrirCarta();
+    }
+};
+
+function iniciarMinijuego() {
+    juegoActivo = true;
+    textoSobre.innerHTML = "¡Atrapa 3 corazones dorados que flotan para abrir! 💛 0/3";
+    textoSobre.style.color = "#d81b60";
+    textoSobre.style.fontWeight = "bold";
+    
+    // Crear corazones dorados periódicamente
+    intervaloMinijuego = setInterval(crearCorazonDorado, 600);
+}
+
+function crearCorazonDorado() {
+    if (juegoCompletado) return;
+
+    const c = document.createElement("div");
+    c.innerHTML = "💛";
+    c.className = "corazon-dorado";
+    c.style.left = Math.random() * 80 + 10 + "vw"; // Rango de pantalla
+    c.style.top = "110vh"; // Inicia abajo
+    
+    // Lógica para atrapar (funciona en click o toque en móvil)
+    const atrapar = (e) => {
+        e.preventDefault(); // Evita scroll u otras acciones
+        e.stopPropagation();
+        
+        if (juegoCompletado) return;
+
+        corazonesAtrapados++;
+        c.style.transform = "scale(2)"; // Efecto de explosión al atrapar
+        c.style.opacity = "0";
+        setTimeout(() => c.remove(), 300);
+
+        if (corazonesAtrapados < 3) {
+            textoSobre.innerHTML = `¡Atrapa 3 corazones dorados que flotan para abrir! 💛 ${corazonesAtrapados}/3`;
+        } else {
+            completarMinijuego();
+        }
+    };
+
+    c.addEventListener("mousedown", atrapar);
+    c.addEventListener("touchstart", atrapar);
+
+    document.body.appendChild(c);
+
+    // Animación de flotar hacia arriba
+    setTimeout(() => {
+        c.style.transform = `translateY(-130vh) rotate(${Math.random() * 360 - 180}deg)`;
+    }, 50);
+
+    // Limpiar si no se atrapó
+    setTimeout(() => {
+        if (c.parentNode) c.remove();
+    }, 3500);
+}
+
+function completarMinijuego() {
+    juegoCompletado = true;
+    juegoActivo = false;
+    clearInterval(intervaloMinijuego);
+    
+    // Eliminar corazones dorados restantes
+    document.querySelectorAll('.corazon-dorado').forEach(el => el.remove());
+    
+    textoSobre.innerHTML = "¡Carta desbloqueada! 🔓❤️";
+    
+    setTimeout(() => {
+        abrirCarta();
+    }, 1200);
+}
+
+function abrirCarta() {
+    tituloSobre.style.display = "none";
+    textoSobre.style.display = "none";
+    sobre.style.height = "auto";
+    sobre.style.width = "360px";
+    sobre.style.padding = "20px 10px";
+    carta.style.display = "block";
+    
+    // Iniciar escritura si no se ha iniciado
+    if (i === 0) escribir();
+
+    // Reproducir música
+    musica.play().catch(() => {
+        console.log("El navegador requiere interacción previa para reproducir audio.");
+    });
+}
+
+// --- INTERACCIÓN MODO NOCHE ---
+estrellaDeseo.onclick = function(e) {
+    e.stopPropagation();
+    pantallaDeseo.style.display = "flex";
+};
+
+cerrarDeseo.onclick = function(e) {
+    e.stopPropagation();
+    pantallaDeseo.style.display = "none";
+};
+
+// --- CORAZONES ROJOS Y PÉTALOS DE FONDO ---
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.innerHTML = "❤️";
+    c.style.position = "fixed";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = "110vh";
+    c.style.fontSize = (20 + Math.random() * 30) + "px";
+    c.style.pointerEvents = "none";
+    c.style.transition = "transform 8s linear, opacity 8s";
+    c.style.zIndex = "5";
+    document.body.appendChild(c);
+
+    setTimeout(() => {
+        c.style.transform = "translateY(-130vh)";
+        c.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => c.remove(), 8000);
+}
+setInterval(crearCorazon, 400);
+
+function crearPetalo() {
+    const p = document.createElement("div");
+    p.innerHTML = "🌹";
+    p.style.position = "fixed";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.top = "-50px";
+    p.style.fontSize = "22px";
+    p.style.pointerEvents = "none";
+    p.style.transition = "transform 10s linear";
+    p.style.zIndex = "5";
+    document.body.appendChild(p);
+
+    setTimeout(() => {
+        p.style.transform = "translateY(120vh) rotate(" + (360 + Math.random() * 360) + "deg)";
+    }, 50);
+
+    setTimeout(() => p.remove(), 10000);
+}
+setInterval(crearPetalo, 1200);
+
+// --- BOTÓN FINAL ---
+const boton = document.createElement("button");
+boton.textContent = "Te amo ❤️";
+boton.style.margin = "20px auto";
+boton.style.display = "block";
+boton.style.padding = "12px 25px";
+boton.style.borderRadius = "30px";
+boton.style.border = "none";
+boton.style.background = "#ff3b7a";
+boton.style.color = "white";
+boton.style.fontSize = "18px";
+boton.style.cursor = "pointer";
+boton.style.fontWeight = "bold";
+boton.style.boxShadow = "0 5px 15px rgba(255,59,122,0.4)";
+
+boton.onclick = (e) => {
+    e.stopPropagation(); // Evita volver a activar clics del sobre
+    for (let j = 0; j < 150; j++) {
+        setTimeout(crearCorazon, j * 20);
+    }
+    setTimeout(() => {
+        alert("❤️ Yazmin, eres el amor de mi vida. Siempre estaré contigo. ❤️");
+    }, 500);
+};
+
+carta.appendChild(boton);
+</script>
+</body>
+</html>
